@@ -62,6 +62,17 @@ npm run start
 
 Terminalde \`http://localhost:8787\` adresini gördüğünüzde tarayıcınızdan uygulamaya giriş yapabilirsiniz.
 
+## 📑 CV Karşılaştırma
+
+**Karşılaştırma** sayfasından aday CV'leri (DOCX, TXT, MD veya yapıştırılan metin, en fazla 8 aday) bir görev tanımına göre puanlanır ve birbiriyle kıyaslanır. Görev tanımı boş bırakılırsa en az iki CV ile adaylar arası karşılaştırma yapılır.
+
+- Uç nokta: `POST /api/cv-compare` → `{ title, mode: 'skills' | 'culture', jobDescription, candidates: [{ label, text }] }`
+- Gemini yanıtı JSON şemasıyla istenir; puanlar 0-100 aralığına sınırlanır ve sıralanır.
+- E-posta ve telefon numaraları modele gönderilmeden gizlenir; isim, yaş, cinsiyet gibi bilgiler puanlamada kullanılmaz.
+- Raporlar tarayıcıda (`localStorage`) saklanır, CV metinleri saklanmaz. PDF henüz desteklenmez.
+
+Testler: `npm test`
+
 ## ☁️ Google Cloud Run Dağıtımı (Deployment)
 
 Uygulamayı canlıya almak için Google Cloud CLI (\`gcloud\`) sisteminizde kurulu olmalıdır.
